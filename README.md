@@ -1,2 +1,21 @@
-# library-management-system
-A simple web-based Library Management System to manage books, authors, and borrowing status using HTML, CSS, and JavaScript.
+# Library Management System
+
+A simple web-based Library Management System developed as part of the Diploma in CST (6th Semester) Web Development Project course.
+
+## Live Demo
+🔗 [Click here to view Live Demo](https://library-management-system-mist.netlify.app)
+
+## Features
+- Add new records easily
+- Update status / auto-calculate values
+- Delete records
+- Data automatically saved in browser (`localStorage`)
+
+## Technologies Used
+- HTML5
+- CSS3
+- JavaScript
+
+## Developer
+**Hasibul Hasan**  
+Diploma in Computer Science & Technology (6th Semester)
