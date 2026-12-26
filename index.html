@@ -5,105 +5,129 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Library Management System - Hasibul Hasan</title>
   <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-    body { margin: 0; background: #f4f6f9; color: #333; }
-    header { background: #1e3a8a; color: #fff; padding: 18px; text-align: center; }
-    .container { max-width: 900px; margin: 25px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 15px; }
-    input, select, button { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
-    button { background: #1e3a8a; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #1e293b; }
+    header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 24px 15px; text-align: center; }
+    header h1 { margin: 0; font-size: 26px; }
+    header p { margin: 5px 0 0; opacity: 0.9; font-size: 14px; }
+    .container { max-width: 1000px; margin: -20px auto 30px; padding: 0 15px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px; }
+    .stat-card { background: #fff; padding: 18px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); text-align: center; }
+    .stat-card h2 { margin: 0; font-size: 28px; color: #1e3a8a; }
+    .stat-card p { margin: 4px 0 0; font-size: 13px; color: #64748b; font-weight: 600; }
+    .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 20px; }
+    .card h3 { margin-top: 0; font-size: 17px; border-bottom: 2px solid #eff6ff; padding-bottom: 8px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    input, select, button { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+    input:focus, select:focus { outline: none; border-color: #2563eb; }
+    button { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: 600; transition: 0.2s; }
     button:hover { background: #1d4ed8; }
-    .btn-del { background: #dc2626; padding: 5px 10px; font-size: 12px; }
-    .btn-toggle { background: #059669; padding: 5px 10px; font-size: 12px; margin-right: 5px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-    th, td { border: 1px solid #e5e7eb; padding: 10px; text-align: left; }
-    th { background: #eff6ff; }
-    footer { text-align: center; padding: 15px; color: #666; font-size: 13px; margin-top: 20px; }
+    .search-box { width: 100%; margin-bottom: 12px; background: #f8fafc; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    th { background: #f8fafc; color: #475569; }
+    .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .bg-green { background: #dcfce7; color: #166534; }
+    .bg-red { background: #fee2e2; color: #991b1b; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; margin-right: 4px; }
+    .btn-toggle { background: #0f766e; }
+    .btn-del { background: #dc2626; }
+    footer { text-align: center; padding: 15px; color: #64748b; font-size: 13px; }
   </style>
 </head>
 <body>
   <header>
-    <h1>Library Management System</h1>
+    <h1>📚 Library Management System</h1>
     <p>Manage Books, Authors & Borrowing Status</p>
   </header>
 
   <div class="container">
-    <h3>Add New Book</h3>
-    <div class="form-grid">
-      <input type="text" id="bookTitle" placeholder="Book Title">
-      <input type="text" id="author" placeholder="Author Name">
-      <input type="text" id="isbn" placeholder="ISBN / Book ID">
-      <select id="status">
-        <option value="Available">Available</option>
-        <option value="Borrowed">Borrowed</option>
-      </select>
-      <button onclick="addBook()">Add Book</button>
+    <div class="stats">
+      <div class="stat-card"><h2 id="totalBooks">0</h2><p>Total Books</p></div>
+      <div class="stat-card"><h2 id="availBooks" style="color:#16a34a">0</h2><p>Available</p></div>
+      <div class="stat-card"><h2 id="borrowedBooks" style="color:#dc2626">0</h2><p>Borrowed</p></div>
     </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Book ID</th>
-          <th>Title</th>
-          <th>Author</th>
-          <th>Status</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="bookList"></tbody>
-    </table>
+    <div class="card">
+      <h3>Add New Book</h3>
+      <div class="form-grid">
+        <input type="text" id="isbn" placeholder="Book ID (e.g. B-103)">
+        <input type="text" id="bookTitle" placeholder="Book Title">
+        <input type="text" id="author" placeholder="Author Name">
+        <select id="status">
+          <option value="Available">Available</option>
+          <option value="Borrowed">Borrowed</option>
+        </select>
+        <button onclick="addBook()">+ Add Book</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Book Inventory</h3>
+      <input type="text" id="search" class="search-box" placeholder="🔍 Search by Book Title, Author or ID..." onkeyup="renderBooks()">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Book ID</th><th>Title</th><th>Author</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="bookList"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
   <footer>Developed by <strong>Hasibul Hasan</strong> | Diploma in CST (6th Semester)</footer>
 
   <script>
-    let books = JSON.parse(localStorage.getItem('lms_books')) || [
+    let books = JSON.parse(localStorage.getItem('lms_books_v2')) || [
       { id: 'B-101', title: 'Web Development Project', author: 'BTEB Publication', status: 'Available' },
-      { id: 'B-102', title: 'JavaScript Basics', author: 'John Doe', status: 'Borrowed' }
+      { id: 'B-102', title: 'JavaScript Fundamentals', author: 'John Doe', status: 'Borrowed' },
+      { id: 'B-103', title: 'Database Management System', author: 'Korth', status: 'Available' }
     ];
 
     function renderBooks() {
+      const q = document.getElementById('search').value.toLowerCase();
       const tbody = document.getElementById('bookList');
       tbody.innerHTML = '';
+      let avail = 0, borrowed = 0;
+
       books.forEach((b, i) => {
+        if (b.status === 'Available') avail++; else borrowed++;
+        if (!b.title.toLowerCase().includes(q) && !b.author.toLowerCase().includes(q) && !b.id.toLowerCase().includes(q)) return;
+        const badge = b.status === 'Available' ? 'bg-green' : 'bg-red';
         tbody.innerHTML += `
           <tr>
-            <td>${b.id}</td>
+            <td><strong>${b.id}</strong></td>
             <td>${b.title}</td>
             <td>${b.author}</td>
-            <td><strong>${b.status}</strong></td>
+            <td><span class="badge ${badge}">${b.status}</span></td>
             <td>
-              <button class="btn-toggle" onclick="toggleStatus(${i})">Change Status</button>
-              <button class="btn-del" onclick="deleteBook(${i})">Delete</button>
+              <button class="btn-sm btn-toggle" onclick="toggleStatus(${i})">Toggle</button>
+              <button class="btn-sm btn-del" onclick="deleteBook(${i})">Delete</button>
             </td>
           </tr>`;
       });
-      localStorage.setItem('lms_books', JSON.stringify(books));
+
+      document.getElementById('totalBooks').innerText = books.length;
+      document.getElementById('availBooks').innerText = avail;
+      document.getElementById('borrowedBooks').innerText = borrowed;
+      localStorage.setItem('lms_books_v2', JSON.stringify(books));
     }
 
     function addBook() {
+      const id = document.getElementById('isbn').value.trim();
       const title = document.getElementById('bookTitle').value.trim();
       const author = document.getElementById('author').value.trim();
-      const id = document.getElementById('isbn').value.trim();
       const status = document.getElementById('status').value;
-      if (!title || !author || !id) return alert('Please fill all fields!');
-      books.push({ id, title, author, status });
+      if (!id || !title || !author) return alert('Please fill all fields!');
+      books.unshift({ id, title, author, status });
+      document.getElementById('isbn').value = '';
       document.getElementById('bookTitle').value = '';
       document.getElementById('author').value = '';
-      document.getElementById('isbn').value = '';
       renderBooks();
     }
 
-    function toggleStatus(i) {
-      books[i].status = books[i].status === 'Available' ? 'Borrowed' : 'Available';
-      renderBooks();
-    }
-
-    function deleteBook(i) {
-      books.splice(i, 1);
-      renderBooks();
-    }
-
+    function toggleStatus(i) { books[i].status = books[i].status === 'Available' ? 'Borrowed' : 'Available'; renderBooks(); }
+    function deleteBook(i) { if (confirm('Delete this book?')) { books.splice(i, 1); renderBooks(); } }
     renderBooks();
   </script>
 </body>
